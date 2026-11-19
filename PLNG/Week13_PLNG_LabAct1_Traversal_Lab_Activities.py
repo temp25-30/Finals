@@ -32,6 +32,19 @@ class printOrders():
     def __str__(self):
         return (f"Preorder: {self.preorder(self.root)}\nInorder: {self.inOrder(self.root)}\nPostorder: {self.postOrder(self.root)}")
 
+"""
+root = Node(10)
+
+root.left = Node(5)     #level 1L
+root.right = Node(15)   #level 1R
+
+root.left.left = Node(2)    #level 2L
+root.left.right = Node(7)   #level 2L
+
+root.right.left = Node(12)  #level 2R
+root.right.right = Node(20) #level 2R
+"""
+
 def insertNode(root, value):
         if root is None:
             return Node(value)
@@ -136,37 +149,143 @@ def program3():
     print(f"Leaf nodes: {countLeaves(root)}")
     print(f"Height: {height(root)}")
 
+def program4():
+    def search(root, key):
+        if root is None or root.value == key:
+            return root
+        if key < root.value:
+            return search(root.left, key)
+        return search(root.right, key)
 
-"""
-root = Node(10)
+    def countNodes(root):
+        if root is None:
+            return 0
+        return 1 + countNodes(root.left) + countNodes(root.right)
 
-root.left = Node(5)     #level 1L
-root.right = Node(15)   #level 1R
+    def sumNodes(root):
+        if root is None:
+            return 0
+        return root.value + sumNodes(root.left) + sumNodes(root.right)
+    
+    def getValidKey():
+        while True:
+            raw = input("Search key: ").strip()
+            try:
+                return int(raw)
+            except ValueError:
+                print("Invalid input. Please enter an integer.")
 
-root.left.left = Node(2)    #level 2L
-root.left.right = Node(7)   #level 2L
+    data = [50, 30, 70, 20, 40, 60, 80, 35, 45]
+    root = None
+    for val in data:
+        root = insertNode(root, val)
 
-root.right.left = Node(12)  #level 2R
-root.right.right = Node(20) #level 2R
-"""
+    orderPrinter = printOrders(root)
+
+    print("Full tree")
+    print(f"{orderPrinter}")
+
+    key = getValidKey()
+    target_node = search(root, key)
+
+    if target_node is None:
+        print("Value not found")
+    else:
+        orderPrinter = printOrders(target_node)
+        print(f"Subtree rooted at {key}")
+        print(f"{orderPrinter}")
+        print(f"Subtree node count: {countNodes(target_node)}")
+        print(f"Subtree sum: {sumNodes(target_node)}")
+
+def program5():
+    def mirrorCopy(root):
+        if root is None:
+            return None
+        node = Node(root.value)
+        node.left = mirrorCopy(root.right)
+        node.right = mirrorCopy(root.left)
+        return node
+    
+    data = [40, 20, 60, 10, 30, 50, 70, 20]
+    root = None
+    for val in data:
+        root = insertNode(root, val)
+
+    ordered = printOrders()
+    def getTraversals(root):
+        preRes = ordered.preorder(root)
+        inRes = ordered.inOrder(root)
+        postRes = ordered.postOrder(root)
+        return preRes, inRes, postRes
+
+    data = [40, 20, 60, 10, 30, 50, 70, 20]
+    root = None
+    for val in data:
+        root = insertNode(root, val)
+
+    origPre, origIn, origPost = getTraversals(root)
+    print("Original tree")
+    print(f"Preorder: {origPre}")
+    print(f"Inorder: {origIn}")
+    print(f"Postorder: {origPost}")
+
+    #mirrored copy
+    mirroredRoot = mirrorCopy(root)
+
+    #Mirrored tree traversals
+    mirrorPre, mirrorIn, mirrorPost = getTraversals(mirroredRoot)
+    print("Mirrored tree")
+    print(f"Preorder: {mirrorPre}")
+    print(f"Inorder: {mirrorIn}")
+    print(f"Postorder: {mirrorPost}")
+
+    afterPre, afterIn, afterPost = getTraversals(root)
+    inorderReversed = mirrorIn == list(reversed(origIn))
+    originalUnchanged = (origPre, origIn, origPost) == (
+                        afterPre, afterIn, afterPost,)
+
+    print(f"Inorder reversed: {inorderReversed}")
+    print(f"Original unchanged: {originalUnchanged}")
 
 def main():
-    progChoice = int(input("Input program number you want to run: "))
+    while(True):
+        try:
+            progChoice = int(input("Input program number you want to run(input '0' to exit program): "))
+        except ValueError:
+            print("Positive integers only.")
+            continue
+        break
+
+    def restartInq():
+        while(True):
+            inq = input("Input 'yes' if you would like to try another program: ")
+            if inq.lower() == "yes":
+                continue
+            else:
+                print("Ending program.....")
+                break
+
     match progChoice:
+        case 0:
+            print("Ending program.....")            
         case 1:
             program1()
+            restartInq()
         case 2:
             program2()
+            restartInq()
         case 3:
             program3()
+            restartInq()
+        case 4:
+            program4()
+            restartInq()
+        case 5:
+            program5()
+            restartInq()
         case _:
             print("Invalid program number try again.")
             main()
-    restartInq = input("Input 'yes' if you would like to try another program: ")
-    if restartInq.lower() == "yes":
-        main()
-    else:
-        print("Ending program.....")
 
 if __name__ == "__main__":
     main()
