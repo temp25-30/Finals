@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class WEEK15_F_ACTIVITY2_OOP{ 
+public class WEEK16_F_ACTIVITY2_OOP{ 
   private static final Scanner scanner = new Scanner(System.in);
   public static void animalDemo(){
     abstract class Animal {
