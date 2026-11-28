@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Main { 
+public class WEEK15_F_ACTIVITY2_OOP{ 
   private static final Scanner scanner = new Scanner(System.in);
   public static void animalDemo(){
     abstract class Animal {
@@ -180,7 +180,7 @@ public class Main {
     }
   }
 
- public static void deliveryDemo() {
+  public static void deliveryDemo() {
     abstract class Delivery {
         private String trackingNumber;
 
@@ -256,18 +256,271 @@ public class Main {
     }
 }
 
+  public static void studentDemo(){
+    abstract class Student {
+      protected String studentId;
+      protected String name;
+
+      public Student(String studentId, String name) {
+          this.studentId = studentId;
+          this.name = name;
+      }
+
+      public abstract double calculateGrade();
+
+      public abstract void displayResult();
+    }
+
+    // Child class 1
+    class LectureStudent extends Student {
+      private double quizScore;
+      private double examScore;
+
+        public LectureStudent(String studentId, String name, double quizScore, double examScore) {
+            super(studentId, name);
+            this.quizScore = quizScore;
+            this.examScore = examScore;
+        }
+
+        @Override
+        public double calculateGrade() {
+            return (quizScore * 0.40) + (examScore * 0.60);
+        }
+
+        @Override
+        public void displayResult() {
+            System.out.printf("%s | %s | %.2f (quiz %.0f, exam %.0f)%n",
+                    studentId, name, calculateGrade(), quizScore, examScore);
+        }
+    }
+
+    // Child class 2
+      class LabStudent extends Student {
+          private double activityScore;
+          private double practicalScore;
+
+          public LabStudent(String studentId, String name, double activityScore, double practicalScore) {
+              super(studentId, name);
+              this.activityScore = activityScore;
+              this.practicalScore = practicalScore;
+          }
+
+          @Override
+          public double calculateGrade() {
+              return (activityScore * 0.50) + (practicalScore * 0.50);
+          }
+
+          @Override
+          public void displayResult() {
+              System.out.printf("%s | %s | %.2f (activity %.0f, practical %.0f)%n",
+                      studentId, name, calculateGrade(), activityScore, practicalScore);
+          }
+      }
+
+    Student s1 = new LectureStudent("S101", "Mia", 80, 90);
+    Student s2 = new LabStudent("S102", "Leo", 85, 95);
+
+    s1.displayResult();
+    s2.displayResult();
+  }
+
+  public static void rentalDemo(){
+    abstract class RentalVehicle {
+        protected String plateNumber;
+        protected int rentalDays;
+
+        public RentalVehicle(String plateNumber, int rentalDays) {
+            if (rentalDays < 1) {
+                throw new IllegalArgumentException("Rental period must be at least 1 day.");
+            }
+            this.plateNumber = plateNumber;
+            this.rentalDays = rentalDays;
+        }
+
+        public abstract double calculateRentalCost();
+    }
+
+    class Car extends RentalVehicle {
+        private static final double DAILY_RATE = 1500.0;
+
+        public Car(String plateNumber, int rentalDays) {
+            super(plateNumber, rentalDays);
+        }
+
+        @Override
+        public double calculateRentalCost() {
+            return rentalDays * DAILY_RATE;
+        }
+    }
+
+    class Motorcycle extends RentalVehicle {
+        private static final double DAILY_RATE = 600.0;
+        private static final double DISCOUNT_RATE = 0.10;
+
+        public Motorcycle(String plateNumber, int rentalDays) {
+            super(plateNumber, rentalDays);
+        }
+
+        @Override
+        public double calculateRentalCost() {
+            double total = rentalDays * DAILY_RATE;
+            if (rentalDays >= 3) {
+                total -= total * DISCOUNT_RATE;
+            }
+            return total;
+        }
+    }
+
+    class Van extends RentalVehicle {
+        private static final double DAILY_RATE = 2000.0;
+        private static final double CLEANING_FEE = 500.0;
+
+        public Van(String plateNumber, int rentalDays) {
+            super(plateNumber, rentalDays);
+        }
+
+        @Override
+        public double calculateRentalCost() {
+            return (rentalDays * DAILY_RATE) + CLEANING_FEE;
+        }
+    }    
+
+    RentalVehicle[] vehicles = {
+        new Car("ABC-123", 3),
+        new Motorcycle("XYZ-789", 3),
+        new Van("VAN-456", 3)
+    };
+
+    double combinedTotal = 0;
+
+    System.out.print("Three days each: ");
+    for (int i = 0; i < vehicles.length; i++) {
+        double cost = vehicles[i].calculateRentalCost();
+        combinedTotal += cost;
+
+        String type = vehicles[i].getClass().getSimpleName();
+        System.out.printf("%s PHP %,.2f", type, cost);
+
+        if (i < vehicles.length - 1) {
+            System.out.print(" | ");
+        }
+    }
+
+    System.out.printf("%nCombined total: PHP %,.2f%n \n", combinedTotal);    
+  }
+
+  public static void bankDemo(){
+    abstract class BankAccount {
+        protected String accountNumber;
+        private double balance;
+
+        public BankAccount(String accountNumber, double openingBalance) {
+            if (openingBalance < 0) {
+                throw new IllegalArgumentException("Opening balance cannot be negative.");
+            }
+            this.accountNumber = accountNumber;
+            this.balance = openingBalance;
+        }
+
+        public double getBalance() {
+            return balance;
+        }
+
+        public void deposit(double amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("Deposit amount must be positive.");
+            }
+            balance += amount;
+        }
+
+        protected boolean debit(double amount) {
+            if (amount <= 0 || amount > balance) {
+                return false;
+            }
+            balance -= amount;
+            return true;
+        }
+
+        public abstract boolean withdraw(double amount);
+    }
+
+    // Child class 1
+    class SavingsAccount extends BankAccount {
+        private static final double MIN_MAINTAINING_BALANCE = 500.0;
+
+        public SavingsAccount(String accountNumber, double openingBalance) {
+            super(accountNumber, openingBalance);
+        }
+
+        @Override
+        public boolean withdraw(double amount) {
+            if (amount <= 0 || (getBalance() - amount) < MIN_MAINTAINING_BALANCE) {
+                return false;
+            }
+            return debit(amount);
+        }
+    }
+
+    // Child class 2
+    class CheckingAccount extends BankAccount {
+        private static final double TRANSACTION_FEE = 20.0;
+
+        public CheckingAccount(String accountNumber, double openingBalance) {
+            super(accountNumber, openingBalance);
+        }
+
+        @Override
+        public boolean withdraw(double amount) {
+            if (amount <= 0) {
+                return false;
+            }
+            double totalDeduction = amount + TRANSACTION_FEE;
+            if (totalDeduction > getBalance()) {
+                return false;
+            }
+            return debit(totalDeduction);
+        }
+    }
+
+    BankAccount[] accounts = {
+        new SavingsAccount("SAV-1001", 1000.0),
+        new CheckingAccount("CHK-2001", 1000.0)
+    };
+
+    for (BankAccount acc : accounts) {
+        String label = (acc instanceof SavingsAccount) ? "Savings" : "Checking";
+
+        boolean firstOk = acc.withdraw(400.0);
+        double firstBal = acc.getBalance();
+
+        boolean secondOk = acc.withdraw(200.0);
+        double secondBal = acc.getBalance();
+
+        System.out.printf("\n%s: PHP %,.2f after the first attempt%s | PHP %,.2f after the second%s%n",
+                label,
+                firstBal,
+                firstOk ? "" : " (rejected)",
+                secondBal,
+                secondOk ? "" : " (rejected)");
+
+        System.out.println();
+    }    
+  }
 public static void main(String[] args) {
     while (true) {
-      System.out.println("\tMAIN MENU");
+      System.out.println("\t\tMAIN MENU");
       System.out.println("1. Program 1: Animal Demo\t6. Program 6: Rental Demo");
       System.out.println("2. Program 2: Shape Demo\t7. Program 7: Bank Demo");
-      System.out.println("3. Program 3: Employee Demo");
-      System.out.println("4. Program 4: Delivery Demo");
-      System.out.println("5. Program 5: Student Demo");
-      System.out.print("Select a program to run (1-4): ");
+      System.out.println("3. Program 3: Employee Demo\t8. Program 8: Library Demo");
+      System.out.println("4. Program 4: Delivery Demo\t9. Program 9: Checkout Demo");
+      System.out.println("5. Program 5: Student Demo\t10. Program 10: Utility Billing Demo\n0. Exit Program.");
+      System.out.print("\nSelect a program to run (1-10): ");
 
       String choice = scanner.nextLine();
       switch (choice) {
+          case "0":
+              System.out.println("Exiting Main Menu. Goodbye!");
+              return;
           case "1":
               animalDemo();
               break;
@@ -283,8 +536,14 @@ public static void main(String[] args) {
           case "5":
               studentDemo();
               break;
+          case "6":
+              rentalDemo();
+              break;
+          case "7":
+              bankDemo();
+              break;
           default:
-              System.out.println("Invalid choice! Please select between 1 and 4.");
+              System.out.println("Invalid choice! Please select between 1 and 11.");
       }
     }
   }
