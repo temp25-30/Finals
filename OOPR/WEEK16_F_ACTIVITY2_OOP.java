@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 public class WEEK16_F_ACTIVITY2_OOP{ 
   private static final Scanner scanner = new Scanner(System.in);
+  //program 1
   public static void animalDemo(){
     abstract class Animal {
         private String name;
@@ -44,7 +45,7 @@ public class WEEK16_F_ACTIVITY2_OOP{
     System.out.println(dog.getName() + ": " + dog.makeSound());
     System.out.println(cat.getName() + ": " + cat.makeSound() + "\n");
   }
-
+  //program 2
   public static void shapeDemo(){
     abstract class Shape {
       private String name;
@@ -104,7 +105,7 @@ public class WEEK16_F_ACTIVITY2_OOP{
     System.out.printf("%s (radius %.2f): %.2f%n", circle.getName(),circle.getRadius(), circle.calculateArea());
     System.out.println();
   }
-
+  //program 3
   public static void employeeDemo(){
     abstract class Employee {
       private String employeeId;
@@ -179,7 +180,7 @@ public class WEEK16_F_ACTIVITY2_OOP{
         System.out.println();
     }
   }
-
+  //program 4
   public static void deliveryDemo() {
     abstract class Delivery {
         private String trackingNumber;
@@ -255,7 +256,7 @@ public class WEEK16_F_ACTIVITY2_OOP{
         }
     }
 }
-
+ //program 5
   public static void studentDemo(){
     abstract class Student {
       protected String studentId;
@@ -323,7 +324,7 @@ public class WEEK16_F_ACTIVITY2_OOP{
     s1.displayResult();
     s2.displayResult();
   }
-
+  //program 6
   public static void rentalDemo(){
     abstract class RentalVehicle {
         protected String plateNumber;
@@ -408,7 +409,7 @@ public class WEEK16_F_ACTIVITY2_OOP{
 
     System.out.printf("%nCombined total: PHP %,.2f%n \n", combinedTotal);    
   }
-
+  //program 7
   public static void bankDemo(){
     abstract class BankAccount {
         protected String accountNumber;
