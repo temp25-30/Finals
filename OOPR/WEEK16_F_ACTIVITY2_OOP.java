@@ -507,44 +507,375 @@ public class WEEK16_F_ACTIVITY2_OOP{
         System.out.println();
     }    
   }
+
+
+// Program 8
+public static void libraryDemo() {
+    abstract class LibraryItem {
+        protected String itemId;
+        protected String title;
+        protected int daysOverdue;
+
+        public LibraryItem(String itemId, String title, int daysOverdue) {
+            this.itemId = itemId;
+            this.title = title;
+            setDaysOverdue(daysOverdue);
+        }
+
+        public void setDaysOverdue(int daysOverdue) {
+            if (daysOverdue < 0) {
+                throw new IllegalArgumentException("Days overdue cannot be negative.");
+            }
+            this.daysOverdue = daysOverdue;
+        }
+
+        public int getDaysOverdue() {
+            return daysOverdue;
+        }
+
+        public abstract double calculateLateFee();
+    }
+
+    class Book extends LibraryItem {
+        public Book(String itemId, String title, int daysOverdue) {
+            super(itemId, title, daysOverdue);
+        }
+        @Override
+        public double calculateLateFee() {
+            return daysOverdue * 5.0;
+        }
+    }
+
+    class Magazine extends LibraryItem {
+        public Magazine(String itemId, String title, int daysOverdue) {
+            super(itemId, title, daysOverdue);
+        }
+
+        @Override
+        public double calculateLateFee() {
+            return Math.min(daysOverdue * 3.0, 30.0);
+        }
+    }
+
+    class DVD extends LibraryItem {
+        public DVD(String itemId, String title, int daysOverdue) {
+            super(itemId, title, daysOverdue);
+        }
+
+        @Override
+        public double calculateLateFee() {
+            return daysOverdue * 10.0;
+        }
+    }
+
+    // Store items
+    java.util.ArrayList<LibraryItem> items = new java.util.ArrayList<>(); //dynamic array
+
+    items.add (new Book("B001", "Java Programming", 4));
+    items.add(new Magazine("M001", "Tech Monthly", 12));
+    items.add(new DVD("D001", "Inception", 0));
+
+    double totalFees = 0.0;
+    int overdueCount = 0;
+
+    for (int i = 0; i < items.size(); i++) {
+        LibraryItem item = items.get(i);
+        double fee = item.calculateLateFee();
+        totalFees += fee;
+
+        if (fee > 0) {
+            overdueCount++;
+        }
+
+        String type = item.getClass().getSimpleName();
+        System.out.printf("%s (%d days): PHP %.2f", type, item.getDaysOverdue(), fee);
+
+        if (i < items.size() - 1) {
+            System.out.print(" | ");
+        }
+    }
+    System.out.printf("%nTotal: PHP %.2f across %d items%n", totalFees, overdueCount);
+}
+//program 9
+public static void checkoutDemo() {
+    abstract class Product {
+        protected String name;
+        protected double unitPrice;
+        protected int quantity;
+
+        public Product(String name, double unitPrice, int quantity) {
+            if (unitPrice < 0) {
+                throw new IllegalArgumentException("Unit price cannot be negative.");
+            }
+            if (quantity < 1) {
+                throw new IllegalArgumentException("Quantity must be at least 1.");
+            } 
+            this.name = name;
+            this.unitPrice = unitPrice;
+            this.quantity = quantity;
+        }
+
+        public double getBaseSubtotal() {
+            return unitPrice * quantity;
+        }
+
+        public abstract double calculateSubtotal();
+    }
+
+    class RegularProduct extends Product {
+        public RegularProduct(String name, double unitPrice, int quantity) {
+            super(name, unitPrice, quantity);
+        }
+
+        @Override
+        public double calculateSubtotal() {
+            return getBaseSubtotal();
+        }
+    }
+
+    class DiscountedProduct extends Product {
+        private double discountPercent;
+
+        public DiscountedProduct(String name, double unitPrice, int quantity, double discountPercent) {
+            super(name, unitPrice, quantity);
+            if (discountPercent < 0 || discountPercent > 100) {
+                throw new IllegalArgumentException("Discount percent must be between 0 and 100.");
+            }
+            this.discountPercent = discountPercent;
+        }
+
+        @Override
+        public double calculateSubtotal() {
+            return getBaseSubtotal() * (1 - discountPercent / 100.0);
+        }
+
+        public double getDiscountPercent() {
+            return discountPercent;
+        }
+    }
+
+    class BundleProduct extends Product {
+        public BundleProduct(String name, double unitPrice, int quantity) {
+            super(name, unitPrice, quantity);
+        }
+
+        @Override
+        public double calculateSubtotal() {
+            int chargeableUnits = (quantity / 3) * 2 + (quantity % 3);
+            return chargeableUnits * unitPrice;
+        }
+    }
+
+    java.util.ArrayList<Product> cart = new java.util.ArrayList<>();
+    cart.add(new RegularProduct("Regular", 100.0, 2));
+    cart.add(new DiscountedProduct("Discounted", 200.0, 3, 10.0));
+    cart.add(new BundleProduct("Bundle", 50.0, 7));
+
+    double grandTotal = 0.0;
+
+    for (int i = 0; i < cart.size(); i++) {
+        Product item = cart.get(i);
+        double subtotal = item.calculateSubtotal();
+        grandTotal += subtotal;
+
+        if (item instanceof DiscountedProduct) {
+            DiscountedProduct dp = (DiscountedProduct) item;
+            System.out.printf("%s (%d x PHP %.0f, %.0f%% off): PHP %.2f",
+                    item.name, item.quantity, item.unitPrice, dp.getDiscountPercent(), subtotal);
+        } else {
+            System.out.printf("%s (%d x PHP %.0f): PHP %.2f",
+                    item.name, item.quantity, item.unitPrice, subtotal);
+        }
+
+        if (i == 0) {
+            System.out.print(" | ");
+        } else if (i == 1) {
+            System.out.println();
+        } else {
+            System.out.print(" | ");
+        }
+    }
+
+    System.out.printf("Grand total: PHP %.2f%n", grandTotal);
+}
+
+//program 10
+// Program 10
+public static void utilityBillingDemo() {
+    abstract class UtilityAccount {
+        protected String accountNumber;
+        protected String accountHolder;
+
+        public UtilityAccount(String accountNumber, String accountHolder) {
+            this.accountNumber = accountNumber;
+            this.accountHolder = accountHolder;
+        }
+
+        public abstract double calculateBill();
+        public abstract String getSummaryLabel();
+    }
+
+    class ElectricityAccount extends UtilityAccount {
+        private double kwhUsed;
+
+        public ElectricityAccount(String accountNumber, String accountHolder, double kwhUsed) {
+            super(accountNumber, accountHolder);
+            if (kwhUsed < 0) {
+                throw new IllegalArgumentException("Electricity usage cannot be negative.");
+            }
+            this.kwhUsed = kwhUsed;
+        }
+
+        @Override
+        public double calculateBill() {
+            if (kwhUsed <= 100) {
+                return kwhUsed * 10.0;
+            }
+            return (100 * 10.0) + ((kwhUsed - 100) * 15.0);
+        }
+
+        @Override
+        public String getSummaryLabel() {
+            return String.format("Electricity (%.0f kWh)", kwhUsed);
+        }
+    }
+
+    class WaterAccount extends UtilityAccount {
+        private double cubicMetersUsed;
+
+        public WaterAccount(String accountNumber, String accountHolder, double cubicMetersUsed) {
+            super(accountNumber, accountHolder);
+            if (cubicMetersUsed < 0) {
+                throw new IllegalArgumentException("Water usage cannot be negative.");
+            }
+            this.cubicMetersUsed = cubicMetersUsed;
+        }
+
+        @Override
+        public double calculateBill() {
+            if (cubicMetersUsed <= 10) {
+                return cubicMetersUsed * 20.0;
+            }
+            return (10 * 20.0) + ((cubicMetersUsed - 10) * 35.0);
+        }
+
+        @Override
+        public String getSummaryLabel() {
+            return String.format("Water (%.0f m\u00B3)", cubicMetersUsed);
+        }
+    }
+
+    class InternetAccount extends UtilityAccount {
+        private double gbUsed;
+
+        public InternetAccount(String accountNumber, String accountHolder, double gbUsed) {
+            super(accountNumber, accountHolder);
+            if (gbUsed < 0) {
+                throw new IllegalArgumentException("Internet usage cannot be negative.");
+            }
+            this.gbUsed = gbUsed;
+        }
+
+        @Override
+        public double calculateBill() {
+            if (gbUsed <= 100) {
+                return 999.0;
+            }
+            return 999.0 + ((gbUsed - 100) * 10.0);
+        }
+
+        @Override
+        public String getSummaryLabel() {
+            return String.format("Internet (%.0f GB)", gbUsed);
+        }
+    }
+
+    UtilityAccount[] accounts = {
+        new ElectricityAccount("A-101", "Main Building", 120),
+        new WaterAccount("B-202", "Science Lab", 15),
+        new InternetAccount("C-303", "Library Hall", 120)
+    };
+
+    UtilityAccount highestAccount = accounts[0];
+    double highestBill = accounts[0].calculateBill();
+
+    for (int i = 0; i < accounts.length; i++) {
+        UtilityAccount acc = accounts[i];
+        double bill = acc.calculateBill();
+
+        if (bill > highestBill) {
+            highestBill = bill;
+            highestAccount = acc;
+        }
+
+        System.out.printf("%s: PHP %,.2f", acc.getSummaryLabel(), bill);
+
+        if (i == 0) {
+            System.out.print(" | ");
+        } else if (i == 1) {
+            System.out.println();
+        } else {
+            System.out.print(" | ");
+        }
+    }
+
+    String highestName = highestAccount.getClass().getSimpleName().replace("Account", "");
+    System.out.printf("Highest bill: %s, PHP %,.2f%n", highestName, highestBill);
+}
+
 public static void main(String[] args) {
     while (true) {
-      System.out.println("\t\tMAIN MENU");
-      System.out.println("1. Program 1: Animal Demo\t6. Program 6: Rental Demo");
-      System.out.println("2. Program 2: Shape Demo\t7. Program 7: Bank Demo");
-      System.out.println("3. Program 3: Employee Demo\t8. Program 8: Library Demo");
-      System.out.println("4. Program 4: Delivery Demo\t9. Program 9: Checkout Demo");
-      System.out.println("5. Program 5: Student Demo\t10. Program 10: Utility Billing Demo\n0. Exit Program.");
-      System.out.print("\nSelect a program to run (1-10): ");
+      System.out.println("\t\tMAIN MENU\n" +
+                        "1. Program 1: Animal Demo\t6. Program 6: Rental Demo\n" +
+                        "2. Program 2: Shape Demo\t7. Program 7: Bank Demon\n" +
+                        "3. Program 3: Employee Demo\t8. Program 8: Library Demo\n" +
+                        "4. Program 4: Delivery Demo\t9. Program 9: Checkout Demo\n" +
+                        "5. Program 5: Student Demo\t10. Program 10: Utility Billing Demo\n" + 
+                        "0. Exit Program." +
+                        "\nSelect a program to run (1-10): ");
 
       String choice = scanner.nextLine();
-      switch (choice) {
+
+      while(true){
+        switch (choice) {
           case "0":
-              System.out.println("Exiting Main Menu. Goodbye!");
-              return;
+            System.out.println("Terminating program...");
+            return;
           case "1":
-              animalDemo();
-              break;
+            animalDemo();
+            break;
           case "2":
-              shapeDemo();
-              break;
+            shapeDemo();
+            break;
           case "3":
-              employeeDemo();
-              break;
+            employeeDemo();
+            break;
           case "4":
-              deliveryDemo();
-              break;
+            deliveryDemo();
+            break;
           case "5":
-              studentDemo();
-              break;
+            studentDemo();
+            break;
           case "6":
-              rentalDemo();
-              break;
+            rentalDemo();
+            break;
           case "7":
-              bankDemo();
-              break;
+            bankDemo();
+            break;
+          case "8":
+            libraryDemo();
+            break;
+          case "9":
+            checkoutDemo();
+            break;
+          case "10":
+            utilityBillingDemo();
+            break;
           default:
-              System.out.println("Invalid choice! Please select between 1 and 11.");
+            System.out.println("Invalid choice! Please select between 0 and 10.");
+            break;
+        }
+        break;
       }
     }
   }
