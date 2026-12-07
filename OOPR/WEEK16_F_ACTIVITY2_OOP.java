@@ -41,9 +41,9 @@ public class WEEK16_F_ACTIVITY2_OOP{
     }
     Animal dog = new Dog("Bruno");
     Animal cat = new Cat("Luna");
-    System.out.println("\nProgram 1: Animal Demo");
-    System.out.println(dog.getName() + ": " + dog.makeSound());
-    System.out.println(cat.getName() + ": " + cat.makeSound() + "\n");
+    System.out.println("\nProgram 1: Animal Demo\n" +
+                       dog.getName() + ": " + dog.makeSound() + "\n" +
+                       cat.getName() + ": " + cat.makeSound() + "\n");
   }
   //program 2-------------------------------------------------------------------------------------
   public static void shapeDemo(){
