@@ -94,7 +94,7 @@ public class WEEK16_F_ACTIVITY2_OOP{
 
       @Override
       public double calculateArea() {
-          return Math.PI * this.radius * this.radius;
+          return Math.PI * this.radius * this.radius; //pi*r^2
       }
     }
 
