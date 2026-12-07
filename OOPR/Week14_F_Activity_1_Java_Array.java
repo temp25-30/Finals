@@ -25,7 +25,7 @@ class program10{
             int del = -1;
             while (del < 0 || del > 1000) {
                 System.out.print("  Enter delivery received (0-1000): ");
-                del = scanner.nextInt();
+                del = scanner.nextInt(); //products sent
                 if (del < 0 || del > 1000) {
                     System.out.println("  Invalid input. Must be between 0 and 1000.");
                 }
@@ -34,7 +34,7 @@ class program10{
             int dem = -1;
             while (dem < 0 || dem > 1000) {
                 System.out.print("  Enter customer demand (0-1000): ");
-                dem = scanner.nextInt();
+                dem = scanner.nextInt(); //demand for products(people buying)
                 if (dem < 0 || dem > 1000) {
                     System.out.println("  Invalid input. Must be between 0 and 1000.");
                 }
