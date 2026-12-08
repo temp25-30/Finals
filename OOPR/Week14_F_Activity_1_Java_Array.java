@@ -105,7 +105,7 @@ class program10{
     boolean firstPrinted = true;
     for (int d = 0; d < DAYS; d++) {
         if (dailyRevenue[d] == maxRevenue) {
-            if (!firstPrinted) {
+            if (!firstPrinted) { //checks if its the first day
                 System.out.print(", ");
             }
             System.out.print("Day " + (d + 1));
