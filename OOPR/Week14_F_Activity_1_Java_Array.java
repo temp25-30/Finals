@@ -761,8 +761,9 @@ class program5{
     if (!anyAlert) {
     System.out.println("None");
     }
-
+   
     int maxTemp = temperatures[0][0];
+    //returns highest temperature
     for (int sensor = 0; sensor < 3; sensor++) {
         for (int period = 0; period < 4; period++) {
             if (temperatures[sensor][period] > maxTemp) {
