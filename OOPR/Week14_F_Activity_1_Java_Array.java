@@ -1,5 +1,5 @@
 import java.util.Scanner;
-//program 10
+//program 10-------------------------------------------------------------------------------------
 class program10{
  public static void run(){
  Scanner scanner = new Scanner(System.in);
@@ -117,7 +117,7 @@ class program10{
     scanner.close();
   }
 }
-//program 9
+//program 9-------------------------------------------------------------------------------------
 class program9{
   public static void run(){
     Scanner scanner = new Scanner(System.in);
@@ -249,7 +249,7 @@ class program9{
         System.out.println("Total Available Seats: " + availableCount + " / 40");
   }
 }
-//program 8
+//program 8-------------------------------------------------------------------------------------
 class program8{
   public static void run(){
   Scanner scanner = new Scanner(System.in);
@@ -374,7 +374,7 @@ class program8{
         scanner.close();
     }
 }
-//program 7
+//program 7-------------------------------------------------------------------------------------
 class program7{
   public static void run(){
   Scanner scanner = new Scanner(System.in);
@@ -504,7 +504,7 @@ class program7{
       }
     }
 }
-//program 6
+//program 6-------------------------------------------------------------------------------------
 class program6{
     public static void run() {
         Scanner input = new Scanner(System.in);
@@ -710,7 +710,7 @@ class program6{
     }
 }
 
-//program 5
+//program 5-------------------------------------------------------------------------------------
 class program5{
     public static void run() {
         Scanner input = new Scanner(System.in);
@@ -787,7 +787,7 @@ class program5{
     System.out.println();
     }
 }
-//program 4
+//program 4-------------------------------------------------------------------------------------
 class program4{
     public static void run() {
         Scanner input = new Scanner(System.in);
@@ -870,7 +870,7 @@ class program4{
         }
     }
 }
-//program 3
+//program 3-------------------------------------------------------------------------------------
 class program3{
     public static void run() {
         Scanner input = new Scanner(System.in);
@@ -936,7 +936,7 @@ class program3{
     }
 }
 
-//program 2
+//program 2-------------------------------------------------------------------------------------
 class program2{
     public static void run(){
         Scanner input = new Scanner(System.in);
@@ -981,7 +981,7 @@ class program2{
         System.out.println("Total suggested order: " + totalSuggestedOrd);
     }
 }
-//program 1
+//program 1-------------------------------------------------------------------------------------
 class program1{
     public static void run(){
         Scanner input = new Scanner(System.in);
@@ -1065,7 +1065,7 @@ class program1{
     }
 }
 
-//driver method
+//driver method-------------------------------------------------------------------------------------
 public class Week14_F_Activity_1_Java_Array {
     public static void main(String args[]) {
         Scanner input = new Scanner(System.in);
