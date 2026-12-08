@@ -154,7 +154,8 @@ class program9{
                         for (int c = 0; c < seats[r].length; c++) {
                             if (seats[r][c] == 0) {
                                 consecutiveFree++;
-                                if (consecutiveFree == groupSize) {
+                                if (consecutiveFree == groupSize) 
+                                //if the needed consecutive amount of free seats are found then assign the row and the column then break
                                     foundRow = r;
                                     startCol = c - groupSize + 1;
                                     break;
@@ -175,9 +176,10 @@ class program9{
                         }
                         System.out.printf("Booking confirmed! ID: %d | Row %d, Seats %d to %d%n",
                             nextBookingId, (foundRow + 1), (startCol + 1), (startCol + groupSize));
-                        nextBookingId++;
+                        nextBookingId++; //increment id number
                         displaySeats(seats);
                     } else {
+                     //no available seats found
                         System.out.println("Booking failed: No contiguous block of " + groupSize + " seats available.");
                     }
                     break;
